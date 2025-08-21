@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="css/registro.css">
+  <title>Formulario de Registro</title>
+</head>
+<body>
+ <header>
+  <img src="img/logo.png" alt="Logo Granizadas" class="logo">
+        <h1> Granizadas deliciosas </h1>
+        <p> ¡Las mejores granizadas Barcenas Villa Nueva! </p>
+
+        <!-- Botón hamburguesa -->
+      <button onclick="abrir_cerrar_menu()" class="boton_menu" id="x">☰</button>
+    </header>
+
+    <!-- Hacemos que nav sea desplegable -->
+    <nav id="menu" class="desplegable">
+        <ul>
+            <li><a href="index.html">Inicio</a></li>
+            <li><a href="vision.html">Vision</a></li>
+            <li><a href="producto.html">Producto</a></li>
+            <li><a href="registro.html">Registro</a></li>
+        </ul>
+    </nav>
+
+
+
+<div class="container">
+
+  <h2>Registros:    </h2>
+
+  <form id="formRegistro" action="https://formspree.io/f/mzzvlgkz" method="POST">
+    <label>Nombre:</label>
+    <input type="text" name="nombre" required><br><br>
+
+    <label>Apellido:</label>
+    <input type="text" name="apellido" required><br><br>
+
+    <label>Correo:</label>
+    <input type="email" name="email" required><br><br>
+
+    <label>Dirección:</label>
+    <input type="text" name="direccion" required><br><br>
+
+    <label>Sexo:</label><br>
+    <input type="radio" name="sexo" value="Masculino"> Masculino<br>
+    <input type="radio" name="sexo" value="Femenino"> Femenino<br>
+    <input type="radio" name="sexo" value="Otro"> Otro<br><br>
+
+    <label>Edad:</label>
+    <input type="number" name="edad" id="edad" min="1" max="100" required><br><br>
+
+    <p>Descuentos según edad:</p>
+    <ul>
+      <li>&lt; 18 → Descuento 10%</li>
+      <li>&gt;= 18 y &lt; 40 → Descuento 9%</li>
+      <li>&gt;= 40 y &lt; 50 → Descuento 10%</li>
+      <li>&gt;= 50 → Descuento 25%</li>
+    </ul><br>
+
+    <label>Fecha de Nacimiento:</label>
+    <input type="date" name="fecha_nacimiento" required><br><br>
+
+    <label>Otros:</label><br>
+    <textarea name="otros" rows="4" cols="40"></textarea><br><br>
+
+    <input type="hidden" name="descuento" id="descuento">
+
+    <button type="submit">Enviar</button>
+  </form>
+  </div>
+
+  <script>
+    const form = document.getElementById('formRegistro');
+
+    form.addEventListener('submit', function(e) {
+      e.preventDefault(); // Detenemos el envío automático
+      const edad = parseInt(document.getElementById('edad').value);
+      let descuento = 0;
+
+      if (edad < 18) {
+        descuento = 10;
+      } else if (edad >= 18 && edad < 40) {
+        descuento = 9;
+      } else if (edad >= 40 && edad < 50) {
+        descuento = 10;
+      } else if (edad >= 50) {
+        descuento = 25;
+      }
+
+      // Guardamos el descuento en el input oculto
+      document.getElementById('descuento').value = descuento + '%';
+
+      // Ahora sí enviamos el formulario
+      form.submit();
+    });
+  </script>
+
+  <footer> 
+        "Granizadas que endulzan tu día y refrescan tu vida."<br>
+        Creadora <br>
+        Karen Mariela Chajon Chajon
+    </footer>
+
+<script src="main.js"></script>
+
+
+</body>
+</html>

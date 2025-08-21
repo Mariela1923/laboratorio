@@ -1,0 +1,51 @@
+/* Todo igual que index.css para consistencia */
+@import url("index.css");
+
+.container h2{
+    color:#4cafef;
+}
+
+footer{
+    text-align: center;
+    padding: 15px;
+    background-color: #b57dff;
+    margin-top: 150px;
+    font-style: italic;
+    box-shadow: 0 -2px 5px rgba(0, 0, 0 ,0.1);
+}
+
+.container h2{
+    text-align: center;
+    color: #cc5500;
+    margin-top: 20px;
+    font-size: 2rem;
+}
+
+.vision-mision{
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+    justify-content: center;
+    margin: 30px auto;
+    max-width: 900px;
+}
+
+.card-vm{
+    background-color: #fff8dc;
+    padding: 20px;
+    border-radius: 12px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+    flex: 1 1 350px;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.card-vm:hover{
+    transform: translateY(-5px);
+    box-shadow: 0 6px 15px rgba(0, 0, 0, 0.2);
+}
+
+.card-vm h3{
+    color: #cc6600;
+    margin-bottom: 10px;
+    text-align: center;
+}
